@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirim Info Pesanan - Pisang Kembung Mayumi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-amber-50 text-amber-950 min-h-screen flex items-center justify-center p-4">
+
+  <!-- Container Utama Sederhana -->
+  <main class="bg-white border border-amber-200 w-full max-w-md rounded-2xl p-6 shadow-sm">
+    
+    <!-- Header -->
+    <header class="text-center mb-6">
+      <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full mb-2">
+        🍌 Pisang Kembung Mayumi
+      </span>
+      <h1 class="text-xl font-extrabold text-amber-950">
+        Kirim Info Pesanan
+      </h1>
+    </header>
+
+    <!-- Form Input Nomor -->
+    <div class="mb-5">
+      <label for="waNumber" class="block text-sm font-bold text-amber-900 mb-2">
+        Nomor WhatsApp Pelanggan
+      </label>
+      <div class="relative flex items-center">
+        <input 
+          type="tel" 
+          id="waNumber" 
+          placeholder="08533873xxxx" 
+          autocomplete="off"
+          autofocus
+          class="w-full bg-amber-50/50 border border-amber-300 focus:border-amber-500 focus:bg-white text-amber-950 font-semibold text-lg py-3 pl-4 pr-20 rounded-xl outline-none"
+        >
+        <button 
+          type="button" 
+          onclick="pasteNumber()"
+          class="absolute right-2 bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer"
+        >
+          Tempel
+        </button>
+      </div>
+      <!-- Pesan Status / Error -->
+      <p id="statusMsg" class="hidden text-xs font-semibold mt-2"></p>
+    </div>
+
+    <!-- Tombol Kirim WhatsApp -->
+    <button 
+      type="button" 
+      onclick="sendWhatsApp()"
+      class="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-base py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+    >
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.921-7.051A9.903 9.903 0 0 0 12.031 2zm5.816 14.274c-.244.687-1.416 1.314-1.959 1.396-.502.075-1.137.107-1.835-.114-.425-.135-.97-.316-1.668-.617-2.936-1.267-4.853-4.223-5-4.419-.146-.195-1.193-1.588-1.193-3.029 0-1.441.755-2.149 1.023-2.442.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.421-.068.659.503.244.585.829 2.025.902 2.171.073.146.122.317.024.512-.098.195-.146.317-.293.488-.146.171-.308.381-.439.512-.146.146-.299.305-.128.598.171.293.758 1.251 1.628 2.027 1.119.998 2.062 1.307 2.355 1.454.293.146.463.122.634-.073.171-.195.732-.854.927-1.147.195-.293.39-.244.659-.146.268.098 1.708.805 2 .951.293.146.488.22.561.342.073.122.073.707-.171 1.394z"/>
+      </svg>
+      <span>Kirim WhatsApp</span>
+    </button>
+
+    <!-- Riwayat Nomor Terakhir -->
+    <section id="historySection" class="hidden mt-5 pt-4 border-t border-amber-100">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold text-amber-800">Terakhir Dikirim:</span>
+        <button 
+          type="button" 
+          onclick="clearHistory()" 
+          class="text-xs text-red-600 hover:underline cursor-pointer"
+        >
+          Hapus
+        </button>
+      </div>
+      <div id="historyList" class="flex flex-wrap gap-2"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Teks pesan otomatis tersimpan di sistem
+    const DEFAULT_MESSAGE = "Aslkum ta bang, ada pesanan masuk untuk *Pisang Kembung Mayumi* ta. Prosesnya *butuh waktu* karena mada doho harus *goreng dulu* ta. Nanti mada kabari kalau sudah siap ta 🙏🏻";
+    
+    const inputEl = document.getElementById('waNumber');
+    const statusEl = document.getElementById('statusMsg');
+
+    // Kirim langsung saat menekan tombol Enter
+    inputEl.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendWhatsApp();
+      }
+    });
+
+    function showStatus(text, isError = false) {
+      statusEl.textContent = text;
+      statusEl.className = `text-xs font-semibold mt-2 block ${isError ? 'text-red-600' : 'text-green-700'}`;
+    }
+
+    function hideStatus() {
+      statusEl.classList.add('hidden');
+    }
+
+    // Normalisasi nomor HP ke format 62
+    function formatPhoneNumber(raw) {
+      let cleaned = raw.replace(/\D/g, '');
+      if (cleaned.startsWith('0')) {
+        cleaned = '62' + cleaned.substring(1);
+      } else if (cleaned.startsWith('8')) {
+        cleaned = '62' + cleaned;
+      }
+      return cleaned;
+    }
+
+    // Tempel nomor dari clipboard
+    async function pasteNumber() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          inputEl.value = text.trim();
+          hideStatus();
+        }
+      } catch (err) {
+        inputEl.focus();
+        showStatus('Tempel manual pada kolom nomor di atas.', false);
+      }
+    }
+
+    // Proses buka WhatsApp dengan pesan otomatis
+    function sendWhatsApp() {
+      const formattedPhone = formatPhoneNumber(inputEl.value);
+
+      if (formattedPhone.length < 10) {
+        showStatus('Masukkan nomor WhatsApp yang valid.', true);
+        inputEl.focus();
+        return;
+      }
+
+      hideStatus();
+      saveHistory(formattedPhone);
+
+      const encodedMsg = encodeURIComponent(DEFAULT_MESSAGE);
+      const waUrl = `https://wa.me/${formattedPhone}?text=${encodedMsg}`;
+      
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Simpan 5 nomor terakhir
+    function saveHistory(phone) {
+      try {
+        let history = JSON.parse(localStorage.getItem('pkm_wa_history') || '[]');
+        history = [phone, ...history.filter(item => item !== phone)].slice(0, 5);
+        localStorage.setItem('pkm_wa_history', JSON.stringify(history));
+        renderHistory();
+      } catch (e) {}
+    }
+
+    function renderHistory() {
+      try {
+        const history = JSON.parse(localStorage.getItem('pkm_wa_history') || '[]');
+        const section = document.getElementById('historySection');
+        const list = document.getElementById('historyList');
+
+        if (history.length === 0) {
+          section.classList.add('hidden');
+          return;
+        }
+
+        section.classList.remove('hidden');
+        list.innerHTML = history.map(num => 
+          `<button type="button" onclick="selectHistory('${num}')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-semibold px-2.5 py-1 rounded-lg cursor-pointer">${num}</button>`
+        ).join('');
+      } catch (e) {}
+    }
+
+    function selectHistory(num) {
+      inputEl.value = num;
+      hideStatus();
+    }
+
+    function clearHistory() {
+      localStorage.removeItem('pkm_wa_history');
+      renderHistory();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderHistory);
+  </script>
+</body>
+</html>
