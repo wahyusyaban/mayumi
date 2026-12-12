@@ -1,270 +1,188 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kirim Pesan WA - Pisang Kembung Mayumi</title>
+  <title>Kirim Info Pesanan - Pisang Kembung Mayumi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
     body {
-      background-color: #f8fafc;
-      color: #1e293b;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .pkm-container {
-      background: #ffffff;
-      width: 100%;
-      max-width: 400px;
-      border-radius: 16px;
-      padding: 24px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .pkm-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-
-    .pkm-subtitle {
-      font-size: 13px;
-      color: #64748b;
-      margin-bottom: 20px;
-    }
-
-    .pkm-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-
-    .pkm-input-group {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pkm-input {
-      flex: 1;
-      padding: 12px 14px;
-      font-size: 16px;
-      color: #0f172a;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      outline: none;
-    }
-
-    .pkm-input:focus {
-      border-color: #16a34a;
-      background: #ffffff;
-    }
-
-    .pkm-btn-paste {
-      padding: 0 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #334155;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .pkm-btn-paste:hover {
-      background: #e2e8f0;
-    }
-
-    .pkm-toggle-wrap {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 14px;
-    }
-
-    .pkm-btn-toggle {
-      background: none;
-      border: none;
-      color: #0284c7;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 2px 0;
-      text-decoration: underline;
-    }
-
-    .pkm-btn-toggle:hover {
-      color: #0369a1;
-    }
-
-    .pkm-custom-box {
-      display: none;
-      margin-bottom: 16px;
-    }
-
-    .pkm-custom-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .pkm-btn-reset {
-      background: none;
-      border: none;
-      color: #64748b;
-      font-size: 12px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .pkm-btn-reset:hover {
-      color: #0f172a;
-    }
-
-    .pkm-textarea {
-      width: 100%;
-      min-height: 110px;
-      padding: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #0f172a;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      resize: vertical;
-      outline: none;
-    }
-
-    .pkm-textarea:focus {
-      border-color: #16a34a;
-      background: #ffffff;
-    }
-
-    .pkm-btn-send {
-      width: 100%;
-      padding: 13px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #ffffff;
-      background: #16a34a;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .pkm-btn-send:hover {
-      background: #15803d;
-    }
-
-    .pkm-error {
-      color: #dc2626;
-      font-size: 12px;
-      margin-top: -6px;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .pkm-history {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .pkm-history-title {
-      font-size: 12px;
-      color: #64748b;
-      margin-bottom: 8px;
-    }
-
-    .pkm-history-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pkm-chip {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      color: #334155;
-      cursor: pointer;
-    }
-
-    .pkm-chip:hover {
-      background: #e2e8f0;
+      font-family: 'Inter', sans-serif;
     }
   </style>
 </head>
-<body>
+<body class="bg-amber-50 text-amber-950 min-h-screen flex items-center justify-center p-4">
 
-  <div class="pkm-container">
-    <div class="pkm-title">Pisang Kembung Mayumi</div>
-    <div class="pkm-subtitle">Kirim konfirmasi pesanan ke WhatsApp</div>
+  <!-- Container Utama Sederhana -->
+  <main class="bg-white border border-amber-200 w-full max-w-md rounded-2xl p-6 shadow-sm">
+    
+    <!-- Header -->
+    <header class="text-center mb-6">
+      <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full mb-2">
+        🍌 Pisang Kembung Mayumi
+      </span>
+      <h1 class="text-xl font-extrabold text-amber-950">
+        Kirim Info Pesanan
+      </h1>
+    </header>
 
-    <label class="pkm-label" for="waNumber">Nomor WhatsApp</label>
-    <div class="pkm-input-group">
-      <input 
-        type="tel" 
-        id="waNumber" 
-        class="pkm-input" 
-        placeholder="08533873xxxx" 
-        autocomplete="off"
-        autofocus
-      >
-      <button type="button" class="pkm-btn-paste" onclick="pasteNumber()">Tempel</button>
+    <!-- Form Input Nomor -->
+    <div class="mb-3">
+      <label for="waNumber" class="block text-sm font-bold text-amber-900 mb-2">
+        Nomor WhatsApp Pelanggan
+      </label>
+      <div class="relative flex items-center">
+        <input 
+          type="tel" 
+          id="waNumber" 
+          placeholder="08533873xxxx" 
+          autocomplete="off"
+          autofocus
+          class="w-full bg-amber-50/50 border border-amber-300 focus:border-amber-500 focus:bg-white text-amber-950 font-semibold text-lg py-3 pl-4 pr-20 rounded-xl outline-none"
+        >
+        <button 
+          type="button" 
+          onclick="pasteNumber()"
+          class="absolute right-2 bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer"
+        >
+          Tempel
+        </button>
+      </div>
+      <!-- Pesan Status / Error -->
+      <p id="statusMsg" class="hidden text-xs font-semibold mt-2"></p>
     </div>
-    <div id="errorMsg" class="pkm-error">Masukkan nomor WhatsApp yang valid.</div>
 
-    <div class="pkm-toggle-wrap">
-      <button type="button" id="toggleBtn" class="pkm-btn-toggle" onclick="toggleCustomMessage()">
-        + Custom Isi Pesan
+    <!-- Tombol Buka Modal Custom Pesan -->
+    <div class="flex items-center justify-between mb-4">
+      <span id="customBadge" class="hidden text-xs font-semibold text-green-700 bg-green-100 px-2.5 py-1 rounded-md">
+        ✓ Pesan Custom Aktif
+      </span>
+      <button 
+        type="button" 
+        id="openModalBtn" 
+        onclick="openCustomModal()"
+        class="ml-auto text-xs font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer"
+      >
+        Custom Isi Pesan
       </button>
     </div>
 
-    <div id="customBox" class="pkm-custom-box">
-      <div class="pkm-custom-header">
-        <label class="pkm-label" for="waMessage" style="margin-bottom: 0;">Isi Pesan</label>
-        <button type="button" class="pkm-btn-reset" onclick="resetDefaultMessage()">Reset Default</button>
+    <!-- Tombol Kirim WhatsApp -->
+    <button 
+      type="button" 
+      onclick="sendWhatsApp()"
+      class="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-base py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+    >
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.921-7.051A9.903 9.903 0 0 0 12.031 2zm5.816 14.274c-.244.687-1.416 1.314-1.959 1.396-.502.075-1.137.107-1.835-.114-.425-.135-.97-.316-1.668-.617-2.936-1.267-4.853-4.223-5-4.419-.146-.195-1.193-1.588-1.193-3.029 0-1.441.755-2.149 1.023-2.442.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.421-.068.659.503.244.585.829 2.025.902 2.171.073.146.122.317.024.512-.098.195-.146.317-.293.488-.146.171-.308.381-.439.512-.146.146-.299.305-.128.598.171.293.758 1.251 1.628 2.027 1.119.998 2.062 1.307 2.355 1.454.293.146.463.122.634-.073.171-.195.732-.854.927-1.147.195-.293.39-.244.659-.146.268.098 1.708.805 2 .951.293.146.488.22.561.342.073.122.073.707-.171 1.394z"/>
+      </svg>
+      <span>Kirim WhatsApp</span>
+    </button>
+
+    <!-- Riwayat Nomor Terakhir -->
+    <section id="historySection" class="hidden mt-5 pt-4 border-t border-amber-100">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold text-amber-800">Terakhir Dikirim:</span>
+        <button 
+          type="button" 
+          onclick="clearHistory()" 
+          class="text-xs text-red-600 hover:underline cursor-pointer"
+        >
+          Hapus
+        </button>
       </div>
-      <textarea id="waMessage" class="pkm-textarea">Aslkum ta bang, ada pesanan masuk untuk *Pisang Kembung Mayumi* ta. Prosesnya *butuh waktu* karena mada doho harus *goreng dulu* ta. Nanti mada kabari kalau sudah siap ta 🙏🏻</textarea>
-    </div>
+      <div id="historyList" class="flex flex-wrap gap-2"></div>
+    </section>
 
-    <button type="button" class="pkm-btn-send" onclick="sendWhatsApp()">Kirim WhatsApp</button>
+  </main>
 
-    <div class="pkm-history" id="historySection" style="display: none;">
-      <div class="pkm-history-title">Terakhir dikirim:</div>
-      <div class="pkm-history-list" id="historyList"></div>
+  <!-- Modal Custom Isi Pesan -->
+  <div 
+    id="customModal" 
+    onclick="handleBackdropClick(event)"
+    class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+  >
+    <div class="bg-white border border-amber-200 w-full max-w-md rounded-2xl p-5 shadow-lg">
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-amber-100">
+        <h2 class="text-base font-extrabold text-amber-950">Custom Isi Pesan</h2>
+        <button 
+          type="button" 
+          onclick="closeCustomModal()" 
+          class="text-amber-700 hover:text-amber-950 font-bold text-lg leading-none px-2 py-1 cursor-pointer"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Kontrol Aksi Teks -->
+      <div class="flex items-center justify-between mb-2">
+        <label for="waMessage" class="text-xs font-bold text-amber-900">
+          Edit teks pesan di bawah:
+        </label>
+        <div class="flex items-center gap-3">
+          <button 
+            type="button" 
+            onclick="clearCustomMessage()"
+            class="text-xs font-semibold text-red-600 hover:text-red-800 underline cursor-pointer"
+          >
+            Hapus
+          </button>
+          <button 
+            type="button" 
+            onclick="resetDefaultMessage()"
+            class="text-xs font-semibold text-amber-700 hover:text-amber-950 underline cursor-pointer"
+          >
+            Reset Default
+          </button>
+        </div>
+      </div>
+
+      <!-- Textarea Pesan -->
+      <textarea 
+        id="waMessage" 
+        rows="5"
+        placeholder="Tulis pesan custom Anda di sini..."
+        class="w-full bg-amber-50/50 border border-amber-300 focus:border-amber-500 focus:bg-white text-amber-950 text-sm p-3 rounded-xl outline-none leading-relaxed mb-4"
+      >Aslkum ta bang, ada pesanan masuk untuk *Pisang Kembung Mayumi* ta. Prosesnya *butuh waktu* karena mada doho harus *goreng dulu* ta. Nanti mada kabari kalau sudah siap ta 🙏🏻</textarea>
+
+      <!-- Footer Modal -->
+      <div class="flex items-center justify-end gap-2">
+        <button 
+          type="button" 
+          onclick="closeCustomModal()"
+          class="px-4 py-2.5 text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 rounded-xl cursor-pointer"
+        >
+          Batal
+        </button>
+        <button 
+          type="button" 
+          onclick="saveCustomMessage()"
+          class="px-5 py-2.5 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl cursor-pointer"
+        >
+          Simpan Pesan
+        </button>
+      </div>
     </div>
   </div>
 
   <script>
+    // Teks pesan otomatis tersimpan di sistem
     const DEFAULT_MESSAGE = "Aslkum ta bang, ada pesanan masuk untuk *Pisang Kembung Mayumi* ta. Prosesnya *butuh waktu* karena mada doho harus *goreng dulu* ta. Nanti mada kabari kalau sudah siap ta 🙏🏻";
-
+    
     const inputEl = document.getElementById('waNumber');
-    const errorEl = document.getElementById('errorMsg');
-    const customBoxEl = document.getElementById('customBox');
-    const toggleBtnEl = document.getElementById('toggleBtn');
+    const statusEl = document.getElementById('statusMsg');
+    const modalEl = document.getElementById('customModal');
     const msgEl = document.getElementById('waMessage');
+    const customBadgeEl = document.getElementById('customBadge');
 
-    let isCustomOpen = false;
+    // Menyimpan pesan aktif yang akan dikirim
+    let activeMessage = DEFAULT_MESSAGE;
 
+    // Kirim langsung saat menekan tombol Enter di input nomor
     inputEl.addEventListener('keypress', function(e) {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -272,22 +190,63 @@
       }
     });
 
-    function toggleCustomMessage() {
-      isCustomOpen = !isCustomOpen;
-      if (isCustomOpen) {
-        customBoxEl.style.display = 'block';
-        toggleBtnEl.textContent = '- Sembunyikan Pesan';
-        msgEl.focus();
-      } else {
-        customBoxEl.style.display = 'none';
-        toggleBtnEl.textContent = '+ Custom Isi Pesan';
+    // Tutup modal dengan tombol Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+        closeCustomModal();
       }
+    });
+
+    function openCustomModal() {
+      msgEl.value = activeMessage;
+      modalEl.classList.remove('hidden');
+      msgEl.focus();
+    }
+
+    function closeCustomModal() {
+      modalEl.classList.add('hidden');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === modalEl) {
+        closeCustomModal();
+      }
+    }
+
+    function saveCustomMessage() {
+      const trimmed = msgEl.value.trim();
+      activeMessage = trimmed || DEFAULT_MESSAGE;
+      
+      // Tampilkan indikator jika pesan berbeda dari default
+      if (activeMessage !== DEFAULT_MESSAGE) {
+        customBadgeEl.classList.remove('hidden');
+      } else {
+        customBadgeEl.classList.add('hidden');
+      }
+      
+      closeCustomModal();
     }
 
     function resetDefaultMessage() {
       msgEl.value = DEFAULT_MESSAGE;
+      msgEl.focus();
     }
 
+    function clearCustomMessage() {
+      msgEl.value = '';
+      msgEl.focus();
+    }
+
+    function showStatus(text, isError = false) {
+      statusEl.textContent = text;
+      statusEl.className = `text-xs font-semibold mt-2 block ${isError ? 'text-red-600' : 'text-green-700'}`;
+    }
+
+    function hideStatus() {
+      statusEl.classList.add('hidden');
+    }
+
+    // Normalisasi nomor HP ke format 62
     function formatPhoneNumber(raw) {
       let cleaned = raw.replace(/\D/g, '');
       if (cleaned.startsWith('0')) {
@@ -298,64 +257,78 @@
       return cleaned;
     }
 
+    // Tempel nomor dari clipboard
     async function pasteNumber() {
       try {
         const text = await navigator.clipboard.readText();
-        inputEl.value = text.trim();
-        errorEl.style.display = 'none';
+        if (text) {
+          inputEl.value = text.trim();
+          hideStatus();
+        }
       } catch (err) {
         inputEl.focus();
+        showStatus('Tempel manual pada kolom nomor di atas.', false);
       }
     }
 
+    // Proses buka WhatsApp dengan pesan aktif
     function sendWhatsApp() {
       const formattedPhone = formatPhoneNumber(inputEl.value);
 
       if (formattedPhone.length < 10) {
-        errorEl.style.display = 'block';
+        showStatus('Masukkan nomor WhatsApp yang valid.', true);
         inputEl.focus();
         return;
       }
 
-      errorEl.style.display = 'none';
+      hideStatus();
       saveHistory(formattedPhone);
 
-      const finalMessage = msgEl.value.trim() || DEFAULT_MESSAGE;
-      const encodedMsg = encodeURIComponent(finalMessage);
+      const encodedMsg = encodeURIComponent(activeMessage);
       const waUrl = `https://wa.me/${formattedPhone}?text=${encodedMsg}`;
       
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
+    // Simpan 5 nomor terakhir
     function saveHistory(phone) {
-      let history = JSON.parse(localStorage.getItem('pkm_wa_history') || '[]');
-      history = [phone, ...history.filter(item => item !== phone)].slice(0, 5);
-      localStorage.setItem('pkm_wa_history', JSON.stringify(history));
-      renderHistory();
+      try {
+        let history = JSON.parse(localStorage.getItem('pkm_wa_history') || '[]');
+        history = [phone, ...history.filter(item => item !== phone)].slice(0, 5);
+        localStorage.setItem('pkm_wa_history', JSON.stringify(history));
+        renderHistory();
+      } catch (e) {}
     }
 
     function renderHistory() {
-      const history = JSON.parse(localStorage.getItem('pkm_wa_history') || '[]');
-      const section = document.getElementById('historySection');
-      const list = document.getElementById('historyList');
+      try {
+        const history = JSON.parse(localStorage.getItem('pkm_wa_history') || '[]');
+        const section = document.getElementById('historySection');
+        const list = document.getElementById('historyList');
 
-      if (history.length === 0) {
-        section.style.display = 'none';
-        return;
-      }
+        if (history.length === 0) {
+          section.classList.add('hidden');
+          return;
+        }
 
-      section.style.display = 'block';
-      list.innerHTML = history.map(num => 
-        `<button type="button" class="pkm-chip" onclick="selectHistory('${num}')">${num}</button>`
-      ).join('');
+        section.classList.remove('hidden');
+        list.innerHTML = history.map(num => 
+          `<button type="button" onclick="selectHistory('${num}')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-semibold px-2.5 py-1 rounded-lg cursor-pointer">${num}</button>`
+        ).join('');
+      } catch (e) {}
     }
 
     function selectHistory(num) {
       inputEl.value = num;
-      errorEl.style.display = 'none';
+      hideStatus();
     }
 
-    renderHistory();
+    function clearHistory() {
+      localStorage.removeItem('pkm_wa_history');
+      renderHistory();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderHistory);
   </script>
 </body>
 </html>
